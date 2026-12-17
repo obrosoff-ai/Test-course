@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Два пончика и чашка кофе — специализированная кофейня</title>
+<meta name="description" content="Specialty-кофе и свежие пончики каждый день. Два пончика и чашка кофе.">
+<style>
+  :root {
+    --espresso: #3b2418;
+    --brown: #6f4e37;
+    --caramel: #c68b59;
+    --cream: #f7efe3;
+    --latte: #ead9c1;
+    --white: #fffaf3;
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(59, 36, 24, .15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    line-height: 1.7;
+  }
+
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+
+  .container { width: min(1100px, 92%); margin: 0 auto; }
+
+  section { padding: 90px 0; }
+
+  .section-title { text-align: center; font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 12px; }
+  .section-sub { text-align: center; color: var(--brown); margin-bottom: 50px; }
+  .section-title::after {
+    content: ""; display: block; width: 60px; height: 4px; margin: 14px auto 0;
+    background: var(--caramel); border-radius: 4px;
+  }
+
+  /* Навигация */
+  header {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: rgba(59, 36, 24, .92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(0,0,0,.25);
+  }
+  nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+  .logo { color: var(--latte); font-family: Georgia, serif; font-size: 1.25rem; font-weight: bold; text-decoration: none; }
+  .logo span { color: var(--caramel); }
+
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a {
+    color: var(--latte); text-decoration: none; font-weight: 500; position: relative; padding: 6px 0;
+    transition: color .3s;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+    background: var(--caramel); transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--caramel); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .burger {
+    display: none; background: none; border: 0; cursor: pointer;
+    width: 32px; height: 24px; position: relative;
+  }
+  .burger span, .burger::before, .burger::after {
+    content: ""; position: absolute; left: 0; width: 100%; height: 3px;
+    background: var(--latte); border-radius: 3px; transition: .3s;
+  }
+  .burger::before { top: 0; }
+  .burger span { top: 10px; }
+  .burger::after { bottom: 0; }
+  .burger.open::before { transform: translateY(10px) rotate(45deg); }
+  .burger.open span { opacity: 0; }
+  .burger.open::after { transform: translateY(-10px) rotate(-45deg); }
+
+  /* Главный экран */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; text-align: center;
+    padding-top: 100px; color: var(--white);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(198,139,89,.35), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(198,139,89,.25), transparent 40%),
+      linear-gradient(135deg, #3b2418 0%, #6f4e37 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); margin-bottom: 20px; }
+  .hero h1 em { color: var(--caramel); font-style: normal; }
+  .hero p { font-size: clamp(1.05rem, 2.3vw, 1.35rem); max-width: 620px; margin: 0 auto 36px; color: var(--latte); }
+  .hero .emoji { font-size: 4rem; display: inline-block; animation: float 4s ease-in-out infinite; }
+
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .hero .container > * { animation: fadeUp .9s ease both; }
+  .hero .container > *:nth-child(2) { animation-delay: .15s; }
+  .hero .container > *:nth-child(3) { animation-delay: .3s; }
+  .hero .container > *:nth-child(4) { animation-delay: .45s; }
+
+  .btn {
+    display: inline-block; padding: 16px 38px; border-radius: 50px; text-decoration: none;
+    background: var(--caramel); color: var(--espresso); font-weight: 700; font-size: 1.05rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+    transition: transform .3s, box-shadow .3s, background .3s;
+  }
+  .btn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 28px rgba(0,0,0,.35); background: #d9a066; }
+  .btn:active { transform: scale(.98); }
+
+  /* О нас */
+  .about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .about-visual {
+    aspect-ratio: 1; border-radius: var(--radius); box-shadow: var(--shadow);
+    background: linear-gradient(135deg, var(--latte), var(--caramel));
+    display: grid; place-items: center; font-size: 7rem;
+    transition: transform .5s;
+  }
+  .about-visual:hover { transform: rotate(-3deg) scale(1.03); }
+  .about-text h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 18px; }
+  .about-text p { margin-bottom: 16px; color: #5a4032; }
+  .stats { display: flex; gap: 30px; margin-top: 24px; flex-wrap: wrap; }
+  .stats strong { display: block; font-size: 2rem; font-family: Georgia, serif; color: var(--brown); }
+  .stats span { font-size: .9rem; color: var(--brown); }
+
+  /* Меню */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .card {
+    background: var(--white); border-radius: var(--radius); padding: 32px 26px; text-align: center;
+    box-shadow: var(--shadow); border: 1px solid var(--latte);
+    transition: transform .4s, box-shadow .4s, background .4s;
+  }
+  .card:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(59,36,24,.25); background: #fff; }
+  .card .icon { font-size: 3.2rem; display: inline-block; transition: transform .4s; }
+  .card:hover .icon { transform: scale(1.25) rotate(8deg); }
+  .card h3 { margin: 14px 0 8px; font-size: 1.35rem; }
+  .card p { color: #5a4032; font-size: .95rem; min-height: 78px; }
+  .price { display: inline-block; margin-top: 14px; padding: 6px 18px; border-radius: 30px; background: var(--latte); color: var(--brown); font-weight: 700; }
+  .menu-cta { text-align: center; margin-top: 46px; }
+  .menu-cta .btn { background: var(--espresso); color: var(--cream); }
+  .menu-cta .btn:hover { background: var(--brown); }
+
+  /* Контакты */
+  .contacts { background: var(--espresso); color: var(--latte); }
+  .contacts .section-sub { color: var(--caramel); }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+  .contact-box {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(234,217,193,.2);
+    border-radius: var(--radius); padding: 30px; transition: transform .3s, background .3s;
+  }
+  .contact-box:hover { transform: translateY(-6px); background: rgba(255,255,255,.1); }
+  .contact-box h3 { color: var(--caramel); margin-bottom: 14px; }
+  .contact-box ul { list-style: none; }
+  .contact-box li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed rgba(234,217,193,.2); }
+  .contact-box li:last-child { border: 0; }
+  .contact-box a { color: var(--latte); }
+  .contact-box a:hover { color: var(--caramel); }
+
+  footer { background: #271810; color: var(--latte); text-align: center; padding: 22px 0; font-size: .9rem; }
+
+  /* Появление при прокрутке */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Мобильные устройства */
+  @media (max-width: 800px) {
+    section { padding: 70px 0; }
+    .burger { display: block; }
+    .nav-links {
+      position: absolute; top: 70px; left: 0; width: 100%; flex-direction: column; gap: 0;
+      background: var(--espresso); text-align: center;
+      max-height: 0; overflow: hidden; transition: max-height .4s;
+    }
+    .nav-links.open { max-height: 320px; }
+    .nav-links li a { display: block; padding: 16px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { max-width: 280px; margin: 0 auto; font-size: 5rem; }
+    .card p { min-height: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">🍩 Два пончика <span>& кофе</span></a>
+    <button class="burger" aria-label="Открыть меню"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="#home">Главная</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="emoji">🍩☕🍩</div>
+      <h1>Два пончика и <em>чашка кофе</em> — идеальное утро</h1>
+      <p>Specialty-кофе из свежеобжаренных зёрен и пончики, которые мы готовим каждое утро вручную.</p>
+      <a href="#menu" class="btn">Смотреть меню</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual reveal">🍩</div>
+      <div class="about-text reveal">
+        <h2>Наша история</h2>
+        <p>Всё началось с простой идеи: однажды утром два друга-обжарщика решили, что хороший кофе заслуживает такой же хорошей пары. Так родилось название — два пончика и чашка кофе.</p>
+        <p>Мы работаем напрямую с небольшими фермами, сами обжариваем зёрна и каждое утро замешиваем тесто для пончиков. Никаких компромиссов: только свежесть, вкус и тёплая атмосфера.</p>
+        <div class="stats">
+          <div><strong>2019</strong><span>год основания</span></div>
+          <div><strong>12</strong><span>сортов кофе</span></div>
+          <div><strong>100%</strong><span>свежая выпечка</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <h2 class="section-title reveal">Фирменные напитки</h2>
+      <p class="section-sub reveal">То, за что нас любят гости</p>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">☕</div>
+          <h3>Донат-латте</h3>
+          <p>Эспрессо, молоко и сироп с нотами глазури и ванили. Подаётся с мини-пончиком.</p>
+          <span class="price">260 ₽</span>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🍫</div>
+          <h3>Мокка с карамелью</h3>
+          <p>Двойной эспрессо, бельгийский шоколад и солёная карамель под сливочной шапкой.</p>
+          <span class="price">290 ₽</span>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🧊</div>
+          <h3>Колд-брю с корицей</h3>
+          <p>Настаивается 18 часов. Мягкий, бархатистый вкус с пряной корицей и апельсиновой цедрой.</p>
+          <span class="price">270 ₽</span>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🥛</div>
+          <h3>Флэт уайт</h3>
+          <p>Классика specialty: двойной ристретто и шелковистое молоко. Чистый вкус зерна.</p>
+          <span class="price">240 ₽</span>
+        </article>
+      </div>
+      <div class="menu-cta reveal"><a href="#contacts" class="btn">Приходите попробовать</a></div>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <h2 class="section-title reveal">Контакты</h2>
+      <p class="section-sub reveal">Ждём вас в гости</p>
+      <div class="contact-grid">
+        <div class="contact-box reveal">
+          <h3>📍 Адрес</h3>
+          <p>г. Москва, ул. Пример, д. 12<br>Рядом с м. «Пример», вход со двора</p>
+        </div>
+        <div class="contact-box reveal">
+          <h3>🕒 Часы работы</h3>
+          <ul>
+            <li><span>Пн – Пт</span><span>08:00 – 21:00</span></li>
+            <li><span>Суббота</span><span>09:00 – 22:00</span></li>
+            <li><span>Воскресенье</span><span>09:00 – 20:00</span></li>
+          </ul>
+        </div>
+        <div class="contact-box reveal">
+          <h3>📞 Связь</h3>
+          <p><a href="tel:+74950000000">+7 (495) 000-00-00</a><br>
+          <a href="mailto:hello@twodonuts.example">hello@twodonuts.example</a><br>
+          <a href="#">Instagram @twodonuts</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© 2026 «Два пончика и чашка кофе». Все права защищены.</div>
+</footer>
+
+<script>
+  const burger = document.querySelector('.burger');
+  const links = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    links.classList.toggle('open');
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    links.classList.remove('open');
+  }));
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
